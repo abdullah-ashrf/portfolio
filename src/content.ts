@@ -30,7 +30,7 @@ export const SKILLS = [
   },
   {
     name: 'SQL & Python',
-    desc: 'Joins, CTEs and window functions in SQL. Pandas, NumPy and Scikit-learn in Python for cleaning, analysis and classification.',
+    desc: 'Joins, CTEs and window functions in SQL. Pandas, NumPy, Matplotlib and Scikit-learn in Python for cleaning, analysis and classification.',
   },
   {
     name: 'KPIs & Reporting',
