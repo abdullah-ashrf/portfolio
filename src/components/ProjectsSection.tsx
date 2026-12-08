@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import FadeIn from './FadeIn';
 import { LiveProjectButton } from './Buttons';
 import { PROJECTS, type Project, type Stat } from '../content';
@@ -10,17 +10,24 @@ const PANEL_BG =
   'linear-gradient(150deg, rgba(29, 78, 216,0.16) 0%, rgba(14, 165, 233,0.10) 50%, rgba(34, 211, 238,0.14) 100%), #141417';
 const STAT_SIZE = 'clamp(1.1rem, 4.2vw, 4rem)';
 
-// The sticky stacking effect only works when a whole card fits on screen, so it's desktop/tablet only.
-function useIsDesktop() {
-  const query = '(min-width: 768px)';
-  const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+// The sticky stacking effect only works when the whole card fits on screen; otherwise the next card hides its bottom.
+function useSticky(ref: RefObject<HTMLElement>, index: number) {
+  const [sticky, setSticky] = useState(false);
   useEffect(() => {
-    const mql = window.matchMedia(query);
-    const onChange = () => setMatch(mql.matches);
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, []);
-  return match;
+    const el = ref.current;
+    if (!el) return;
+    const check = () =>
+      setSticky(window.innerWidth >= 768 && el.offsetHeight + 128 + index * 28 + 16 <= window.innerHeight);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    window.addEventListener('resize', check);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', check);
+    };
+  }, [ref, index]);
+  return sticky;
 }
 
 function StatPanel({ stat, height }: { stat: Stat; height: string }) {
@@ -55,14 +62,16 @@ function ProjectCard({
 }) {
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
-  const isDesktop = useIsDesktop();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const sticky = useSticky(cardRef, index);
   const [s1, s2, s3] = project.stats;
 
   return (
-    <div className="mb-6 md:sticky md:top-32 md:mb-0 md:flex md:h-[85vh] md:items-start">
+    <div className={sticky ? 'sticky top-32 flex h-[85vh] items-start' : 'mb-6 md:mb-10'}>
       <motion.div
+        ref={cardRef}
         className={`relative w-full origin-top border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 ${RADIUS}`}
-        style={isDesktop ? { scale, top: `${index * 28}px` } : undefined}
+        style={sticky ? { scale, top: `${index * 28}px` } : undefined}
       >
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4 px-2 sm:mb-6 sm:px-4">
           <div className="flex items-end gap-4 sm:gap-6">

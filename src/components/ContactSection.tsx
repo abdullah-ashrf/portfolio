@@ -32,7 +32,7 @@ export default function ContactSection() {
         </p>
       </FadeIn>
 
-      <div className="mt-14 grid w-full max-w-5xl gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="mt-14 grid w-full max-w-6xl gap-3 sm:gap-4 lg:grid-cols-[1fr_1fr_1.4fr]">
         {ITEMS.map(({ Icon, label, value, href }, i) => (
           <FadeIn key={label} delay={0.15 + i * 0.1} y={30}>
             <a
