@@ -15,7 +15,7 @@ function Row({ items, transform, outlined }: { items: string[]; transform: strin
               ? { border: '2px solid rgba(215, 226, 234, 0.25)' }
               : {
                   background:
-                    'linear-gradient(140deg, rgba(182,0,168,0.22), rgba(118,33,176,0.14) 55%, rgba(190,76,0,0.2)), #141417',
+                    'linear-gradient(140deg, rgba(29, 78, 216,0.22), rgba(14, 165, 233,0.14) 55%, rgba(34, 211, 238,0.2)), #141417',
                 }
           }
         >

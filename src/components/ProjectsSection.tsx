@@ -7,7 +7,7 @@ import { PROJECTS, type Project, type Stat } from '../content';
 const RADIUS = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]';
 const PANEL_RADIUS = 'rounded-[28px] sm:rounded-[50px] md:rounded-[60px]';
 const PANEL_BG =
-  'linear-gradient(150deg, rgba(182,0,168,0.16) 0%, rgba(118,33,176,0.10) 50%, rgba(190,76,0,0.14) 100%), #141417';
+  'linear-gradient(150deg, rgba(29, 78, 216,0.16) 0%, rgba(14, 165, 233,0.10) 50%, rgba(34, 211, 238,0.14) 100%), #141417';
 const STAT_SIZE = 'clamp(1.1rem, 4.2vw, 4rem)';
 
 // The sticky stacking effect only works when a whole card fits on screen, so it's desktop/tablet only.

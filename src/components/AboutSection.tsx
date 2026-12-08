@@ -23,7 +23,7 @@ export default function AboutSection() {
             <div
               className="flex h-[84px] w-[84px] items-center justify-center rounded-[28px] sm:h-[120px] sm:w-[120px] sm:rounded-[36px] md:h-[150px] md:w-[150px] md:rounded-[44px]"
               style={{
-                background: 'linear-gradient(140deg, rgba(182,0,168,0.22), rgba(118,33,176,0.12) 55%, rgba(190,76,0,0.18))',
+                background: 'linear-gradient(140deg, rgba(29, 78, 216,0.22), rgba(14, 165, 233,0.12) 55%, rgba(34, 211, 238,0.18))',
                 border: '1px solid rgba(215, 226, 234, 0.15)',
               }}
             >
